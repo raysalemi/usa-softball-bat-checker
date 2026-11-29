@@ -19,6 +19,7 @@ import urllib.parse
 import urllib.request
 import zlib
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 APPROVED_URL = "https://usa.asasoftball.com/e/equipmentdetail.asp"
 APPROVED_POST_DATA = {
@@ -301,12 +302,8 @@ def main() -> int:
     new_records = banned_entries + filtered_approved
     old_records = strip_meta(existing_bats)
 
-    today_str = datetime.now().strftime("%Y-%m-%d")
+    today_str = datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
     old_meta = next((b for b in existing_bats if b.get("status") == "INFO"), {})
-
-    if new_records == old_records and old_meta.get("_version") == "V02":
-        print("No changes in USA Softball bat lists since last sync.")
-        return 0
 
     system_header = {
         "_version": "V02",
@@ -317,13 +314,20 @@ def main() -> int:
         "last_checked": today_str,
     }
 
+    if new_records == old_records and old_meta == system_header:
+        print(f"Already synced on {today_str} with no bat list changes.")
+        return 0
+
     final_data = [system_header] + new_records
     with open(BATS_JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(final_data, f, indent=4)
         f.write("\n")
 
+    change_summary = (
+        "bat list updated" if new_records != old_records else "no bat changes"
+    )
     print(
-        f"Updated bats.json: {len(banned_entries)} BANNED, "
+        f"Updated bats.json ({change_summary}): {len(banned_entries)} BANNED, "
         f"{len(filtered_approved)} APPROVED (last_checked={today_str})."
     )
     return 0

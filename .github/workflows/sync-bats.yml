@@ -5,12 +5,21 @@ on:
     # Runs every Saturday at 8:00 PM EST / 9:00 PM EDT (01:00 UTC Sunday)
     - cron: '0 1 * * 0'
   workflow_dispatch:
+  push:
+    branches:
+      - master
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  sync-bats:
+  build-and-sync:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -22,12 +31,14 @@ jobs:
           python-version: '3.12'
 
       - name: Sync bats from USA Softball
+        if: github.event_name != 'push'
         run: python3 sync_bats.py
 
       - name: Verify banned bats
         run: python3 verify_banned_bats.py
 
-      - name: Commit and push if bats.json changed
+      - name: Commit and push updated bats.json
+        if: github.event_name != 'push'
         run: |
           if git diff --quiet bats.json; then
             echo "No changes to bats.json; nothing to commit."
@@ -36,5 +47,29 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add bats.json
-          git commit -m "chore: weekly USA Softball bat list sync ($(date -u +%Y-%m-%d))"
+          git commit -m "chore: weekly USA Softball bat list sync ($(TZ=America/New_York date +%Y-%m-%d))"
           git push origin HEAD:master
+
+      - name: Stage static site files
+        run: |
+          mkdir -p _site
+          cp index.html bats.json _site/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build-and-sync
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
