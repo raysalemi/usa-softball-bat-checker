@@ -5,7 +5,7 @@
         "manufacturer": "SYSTEM",
         "name": "Database Version",
         "status": "INFO",
-        "last_checked": "2026-11-29"
+        "last_checked": "2026-12-06"
     },
     {
         "model": "Quake",
@@ -24062,6 +24062,34 @@
         "name": "F27-CRBN1 (-11)",
         "status": "APPROVED",
         "last_update": "6/21/2026"
+    },
+    {
+        "model": "340710",
+        "manufacturer": "Mizuno",
+        "name": "F27-CRBN PRO (-10)",
+        "status": "APPROVED",
+        "last_update": "12/1/2026"
+    },
+    {
+        "model": "340711",
+        "manufacturer": "Mizuno",
+        "name": "F27-CRBN PRO (-9)",
+        "status": "APPROVED",
+        "last_update": "12/1/2026"
+    },
+    {
+        "model": "340712",
+        "manufacturer": "Mizuno",
+        "name": "F27-CRBN PRO (-8)",
+        "status": "APPROVED",
+        "last_update": "12/1/2026"
+    },
+    {
+        "model": "340713",
+        "manufacturer": "Mizuno",
+        "name": "F27-CRBN PRO (-11)",
+        "status": "APPROVED",
+        "last_update": "12/1/2026"
     },
     {
         "model": "340748",
