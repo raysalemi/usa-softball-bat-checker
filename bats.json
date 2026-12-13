@@ -5,7 +5,7 @@
         "manufacturer": "SYSTEM",
         "name": "Database Version",
         "status": "INFO",
-        "last_checked": "2026-12-06"
+        "last_checked": "2026-12-13"
     },
     {
         "model": "Quake",
@@ -30140,6 +30140,13 @@
         "last_update": "5/13/2026"
     },
     {
+        "model": "SPFP2ST01",
+        "manufacturer": "Short Porch",
+        "name": "Milkshake",
+        "status": "APPROVED",
+        "last_update": "12/11/2026"
+    },
+    {
         "model": "SPUSA01",
         "manufacturer": "Short Porch",
         "name": "Tax Man",
@@ -30166,6 +30173,13 @@
         "name": "USA Blackout X",
         "status": "APPROVED",
         "last_update": "7/17/2026"
+    },
+    {
+        "model": "SPUSA2P01",
+        "manufacturer": "Short Porch",
+        "name": "Polar",
+        "status": "APPROVED",
+        "last_update": "12/11/2026"
     },
     {
         "model": "S-24-25-26-2",
