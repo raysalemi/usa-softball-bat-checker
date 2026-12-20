@@ -5,7 +5,7 @@
         "manufacturer": "SYSTEM",
         "name": "Database Version",
         "status": "INFO",
-        "last_checked": "2026-12-13"
+        "last_checked": "2026-12-20"
     },
     {
         "model": "Quake",
@@ -27765,6 +27765,20 @@
         "name": "",
         "status": "APPROVED",
         "last_update": "8/13/2008"
+    },
+    {
+        "model": "A1HB4",
+        "manufacturer": "Proton Sports",
+        "name": "Series 4 Hot Butter",
+        "status": "APPROVED",
+        "last_update": "12/17/2026"
+    },
+    {
+        "model": "A2HB4",
+        "manufacturer": "Proton Sports",
+        "name": "Series 4 Hot Butter",
+        "status": "APPROVED",
+        "last_update": "12/17/2026"
     },
     {
         "model": "ARCTIC1",
